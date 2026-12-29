@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile stored at /users/{userId}. Contains PII (email) so only the owner may read or write.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in rooms and profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address (private to owner)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar photo URL."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short profile status or bio."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "VideoRoom": {
+      "title": "VideoRoom",
+      "description": "Shared video chat room with bounded memberUids (max 16) and join-by-room-code support.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Room title shown on home feed and video screen."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short room topic."
+        },
+        "hostId": {
+          "type": "string",
+          "description": "UID of the room creator/host."
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Display name of the host."
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Shareable alphanumeric room code matching document ID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ended"],
+          "description": "Lifecycle status of the room; ended is terminal."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of participant UIDs (max 16) for scoped real-time list queries."
+        },
+        "participantCount": {
+          "type": "integer",
+          "description": "Current number of members, matching memberUids.size()."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["title", "hostId", "hostName", "roomCode", "status", "memberUids", "participantCount", "createdAt", "updatedAt"]
+    },
+    "RoomParticipant": {
+      "title": "RoomParticipant",
+      "description": "Live audio/video toggle presence state for a room member.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Participant Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Participant display name."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional participant avatar URL."
+        },
+        "cameraOn": {
+          "type": "boolean",
+          "description": "Whether the participant camera is enabled."
+        },
+        "micOn": {
+          "type": "boolean",
+          "description": "Whether the participant microphone is enabled."
+        },
+        "handRaised": {
+          "type": "boolean",
+          "description": "Whether the participant raised their hand."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs from parent room for zero-get list rules."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when joining."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on state update."
+        }
+      },
+      "required": ["userId", "displayName", "cameraOn", "micOn", "handRaised", "memberUids", "joinedAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "In-call chat message with denormalized memberUids for fast secure listing.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message author."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of the message author."
+        },
+        "text": {
+          "type": "string",
+          "description": "Chat message content (1 to 500 chars)."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized member UIDs from parent room."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": ["senderId", "senderName", "text", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles owned exclusively by userId."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VideoRoom" },
+      "description": "Shared video chat rooms discoverable by roomCode or memberUids membership."
+    },
+    "/rooms/{roomId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/RoomParticipant" },
+      "description": "Live camera, mic, and hand-raise state per participant inside a room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Live in-call text chat messages inside a video room."
+    }
+  }
+}

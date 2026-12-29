@@ -1,0 +1,8 @@
+{
+  "name": "Taliani ",
+  "description": "Arabic video chat app with Google Sign-In, shareable rooms, live CameraX preview, and real-time room chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

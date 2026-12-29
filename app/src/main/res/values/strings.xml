@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">Vibo</string>
+    <string name="app_tagline">دردشة فيديو فورية بلمسة هادئة</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_video">مكالمة</string>
+    <string name="nav_profile">حسابي</string>
+
+    <!-- Auth / Login -->
+    <string name="login_headline">اجتمع بالصوت والصورة في لحظة</string>
+    <string name="login_subtitle">أنشئ غرف فيديو خاصة، شارك رمز الغرفة مع أصدقائك، وتواصل برسائل فورية داخل المكالمة.</string>
+    <string name="login_google_button">المتابعة باستخدام Google</string>
+    <string name="login_feature_rooms">غرف فيديو خاصة برمز مشاركة</string>
+    <string name="login_feature_camera">معاينة كاميرا حية مع تبديل العدسة</string>
+    <string name="login_feature_chat">دردشة نصية متزامنة لحظياً</string>
+    <string name="login_cancelled_hint">تم إلغاء تسجيل الدخول. حاول مرة أخرى لاختيار حسابك.</string>
+
+    <!-- Home -->
+    <string name="home_greeting_format">أهلاً %1$s</string>
+    <string name="home_greeting_default">أهلاً بك</string>
+    <string name="home_hero_title">جاهز لمكالمة جديدة؟</string>
+    <string name="home_hero_subtitle">ابدأ غرفة فورية أو انضم لصديق عبر رمز الغرفة</string>
+    <string name="action_create_room">إنشاء غرفة</string>
+    <string name="action_join_room">انضمام برمز</string>
+    <string name="home_rooms_section">غرفي</string>
+    <string name="home_active_rooms">نشطة الآن</string>
+    <string name="home_past_rooms">منتهية</string>
+    <string name="home_empty_title">لا توجد غرف بعد</string>
+    <string name="home_empty_desc">أنشئ أول غرفة فيديو لك أو أدخل رمز غرفة أرسله لك صديقك للانضمام فوراً.</string>
+    <string name="room_host_badge">المضيف</string>
+    <string name="room_status_active">مباشر</string>
+    <string name="room_status_ended">منتهية</string>
+    <string name="room_participants_format">%1$d مشارك</string>
+    <string name="room_code_format">رمز الغرفة: %1$s</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_create_title">غرفة فيديو جديدة</string>
+    <string name="dialog_room_title_label">اسم الغرفة</string>
+    <string name="dialog_room_title_hint">مثال: جلسة الأصدقاء</string>
+    <string name="dialog_room_desc_label">وصف قصير (اختياري)</string>
+    <string name="dialog_room_desc_hint">موضوع المكالمة أو ملاحظة سريعة</string>
+    <string name="dialog_join_title">الانضمام إلى غرفة</string>
+    <string name="dialog_join_code_label">رمز الغرفة</string>
+    <string name="dialog_join_code_hint">مثال: VIBO42</string>
+    <string name="dialog_cancel">إلغاء</string>
+    <string name="dialog_confirm_create">بدء الغرفة</string>
+    <string name="dialog_confirm_join">انضمام الآن</string>
+
+    <!-- Video Call -->
+    <string name="video_no_room_title">اختر غرفة للبدء</string>
+    <string name="video_no_room_desc">افتح إحدى غرفك النشطة من الرئيسية أو أنشئ غرفة جديدة لتشغيل الكاميرا والمحادثة.</string>
+    <string name="video_go_home">العودة للرئيسية</string>
+    <string name="video_permission_title">يلزم إذن الكاميرا والميكروفون</string>
+    <string name="video_permission_desc">اسمح لـ Vibo باستخدام الكاميرا والصوت لإظهار معاينتك الحية داخل الغرفة.</string>
+    <string name="video_grant_permission">منح الإذن</string>
+    <string name="video_camera_off">الكاميرا مغلقة</string>
+    <string name="video_local_note">المعاينة الحية محلية حالياً؛ بث الفيديو P2P بين الأجهزة يحتاج خادم WebRTC/TURN خارجي.</string>
+    <string name="video_chat_title">دردشة الغرفة</string>
+    <string name="video_chat_hint">اكتب رسالة…</string>
+    <string name="video_chat_empty">لا توجد رسائل بعد. ابدأ التحية!</string>
+    <string name="video_share_code_format">انضم إلى غرفتي في Vibo باستخدام الرمز: %1$s</string>
+    <string name="video_room_ended">انتهت هذه الغرفة من قبل المضيف.</string>
+    <string name="video_leave_call">مغادرة</string>
+    <string name="video_end_room">إنهاء الغرفة</string>
+    <string name="video_participants_label">المشاركون</string>
+
+    <!-- Profile -->
+    <string name="profile_title">الملف الشخصي</string>
+    <string name="profile_name_label">الاسم الظاهر</string>
+    <string name="profile_bio_label">الحالة / نبذة قصيرة</string>
+    <string name="profile_bio_hint">مثال: متاح لمكالمات الفيديو المسائية</string>
+    <string name="profile_save">حفظ التعديلات</string>
+    <string name="profile_saved">تم حفظ الملف الشخصي بنجاح</string>
+    <string name="profile_sign_out">تسجيل الخروج</string>
+    <string name="profile_stats_rooms">غرفك</string>
+    <string name="profile_stats_active">نشطة</string>
+    <string name="profile_privacy_note">بريدك الإلكتروني محفوظ بشكل خاص في حسابك ولا يظهر للمشاركين الآخرين.</string>
+
+    <!-- Errors & Status -->
+    <string name="error_generic">حدث خطأ غير متوقع، حاول مرة أخرى.</string>
+    <string name="error_room_not_found">لم يتم العثور على غرفة بهذا الرمز.</string>
+    <string name="error_room_ended">هذه الغرفة انتهت بالفعل.</string>
+    <string name="error_room_full">هذه الغرفة مكتملة (الحد الأقصى 16 مشاركاً).</string>
+    <string name="error_empty_title">أدخل اسماً للغرفة.</string>
+    <string name="error_invalid_code">أدخل رمز غرفة صحيح (4 أحرف أو أرقام على الأقل).</string>
+    <string name="loading">جارٍ التحميل…</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_camera_toggle">تشغيل أو إيقاف الكاميرا</string>
+    <string name="cd_mic_toggle">كتم أو تشغيل الميكروفون</string>
+    <string name="cd_flip_camera">تبديل الكاميرا الأمامية والخلفية</string>
+    <string name="cd_raise_hand">رفع أو خفض اليد</string>
+    <string name="cd_open_chat">فتح دردشة الغرفة</string>
+    <string name="cd_share_room">مشاركة رمز الغرفة</string>
+    <string name="cd_send_message">إرسال الرسالة</string>
+    <string name="cd_end_call">إنهاء أو مغادرة المكالمة</string>
+    <string name="cd_user_avatar">صورة المستخدم</string>
+    <string name="cd_vibo_logo">شعار Vibo</string>
+    <string name="cd_retry">إعادة المحاولة</string>
+    <string name="cd_copy_code">نسخ رمز الغرفة</string>
+    <string name="copied_code">تم نسخ رمز الغرفة</string>
+</resources>
